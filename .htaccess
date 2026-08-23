@@ -1,0 +1,7 @@
+RewriteEngine On
+RewriteBase /blog/
+RewriteRule ^category/(.*)$ catlinks.php?id=$1 [L,QSA]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)$ show.php?id=$1 [L,QSA]
+

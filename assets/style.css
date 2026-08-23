@@ -1,0 +1,1630 @@
+/* ==========================================
+   RESET
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+
+html {
+    overflow-x: hidden;
+}
+
+
+body {
+    width: 100%;
+    overflow-x: hidden;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: #ffffff;
+
+    color: #333333;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   GENERAL
+========================================== */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+
+iframe {
+    max-width: 100%;
+}
+
+
+table {
+    max-width: 100%;
+}
+
+
+pre,
+code {
+    max-width: 100%;
+}
+
+
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+    overflow-x: auto;
+}
+
+
+code {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+a:hover {
+    text-decoration: none;
+}
+
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.ulclass {
+
+    width: calc(100% - 16px);
+
+    min-height: 42px;
+
+    height: 42px;
+
+    margin: 6px 8px 0;
+
+    padding: 0 6px;
+
+    display: flex;
+
+    align-items: center;
+
+    list-style: none;
+
+    background: #2d2d2d;
+
+    overflow: hidden;
+}
+
+
+.ulclass li {
+
+    height: 42px;
+
+    margin: 0;
+
+    padding: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    flex-shrink: 0;
+}
+
+
+.ulclass li a {
+
+    height: 42px;
+
+    padding: 0 14px;
+
+    display: flex;
+
+    align-items: center;
+
+    color: #eeeeee;
+
+    background: transparent;
+
+    text-decoration: none;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 13px;
+
+    font-weight: normal;
+
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+
+.ulclass li a:hover {
+
+    color: #ffffff;
+
+    background: #414141;
+
+    text-decoration: none;
+}
+
+
+.ulclass li a.logout {
+
+    color: #e74c3c;
+}
+
+
+.ulclass li a.logout:hover {
+
+    color: #ff7064;
+
+    background: #414141;
+}
+
+
+/* ==========================================
+   MAIN PAGE LAYOUT
+========================================== */
+
+/*
+    MAIN   = 70%
+    SIDEBAR = 30%
+
+    Grid is used instead of fixed widths.
+    This prevents the sidebar from overlapping
+    the article/content area.
+*/
+
+.page-layout {
+
+    width: calc(100% - 30px);
+
+    max-width: 1200px;
+
+    margin: 18px auto;
+
+    padding: 0;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 7fr)
+        minmax(0, 3fr);
+
+    gap: 25px;
+
+    align-items: start;
+}
+
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.page-layout > .content {
+
+    width: 100%;
+
+    min-width: 0;
+
+    max-width: 100%;
+
+    margin: 0;
+
+    padding: 0;
+
+    overflow: hidden;
+
+    overflow-wrap: anywhere;
+
+    word-wrap: break-word;
+}
+
+
+/*
+    Make sure every direct child stays
+    inside the 70% main column.
+*/
+
+.page-layout > .content > * {
+
+    max-width: 100%;
+
+    min-width: 0;
+}
+
+
+/* ==========================================
+   BLOG POST
+========================================== */
+
+.blog-post {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    min-width: 0;
+
+    margin: 0 0 35px;
+
+    padding: 0 0 25px;
+
+    border-bottom: 1px solid #e5e5e5;
+
+    overflow: hidden;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+.blog-post h1 {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    margin: 0 0 10px;
+
+    font-size: 25px;
+
+    line-height: 1.35;
+
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+.blog-post h1 a {
+
+    color: #333333;
+
+    text-decoration: none;
+}
+
+
+.blog-post h1 a:hover {
+
+    color: #555555;
+}
+
+
+/* ==========================================
+   POST DATE
+========================================== */
+
+.post-date {
+
+    margin: 0 0 10px;
+
+    color: #888888;
+
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.description {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    margin: 0;
+
+    color: #555555;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+/* ==========================================
+   ARTICLE CONTENT
+========================================== */
+
+.article-content {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    min-width: 0;
+
+    margin-top: 20px;
+
+    color: #444444;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    overflow: hidden;
+
+    overflow-wrap: anywhere;
+
+    word-wrap: break-word;
+
+    word-break: break-word;
+}
+
+
+/*
+    Content generated by TinyMCE
+    must remain inside main column.
+*/
+
+.article-content * {
+
+    max-width: 100%;
+
+    box-sizing: border-box;
+}
+
+
+.article-content p {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    margin: 0 0 18px;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+
+    max-width: 100%;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+.article-content h2 {
+
+    margin: 25px 0 12px;
+
+    font-size: 22px;
+}
+
+
+.article-content h3 {
+
+    margin: 22px 0 10px;
+
+    font-size: 18px;
+}
+
+
+.article-content ul,
+.article-content ol {
+
+    max-width: 100%;
+
+    margin: 15px 0 20px 25px;
+
+    padding-right: 10px;
+}
+
+
+.article-content li {
+
+    max-width: 100%;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+.article-content img {
+
+    display: block;
+
+    max-width: 100%;
+
+    width: auto;
+
+    height: auto;
+}
+
+
+.article-content video {
+
+    max-width: 100%;
+
+    height: auto;
+}
+
+
+.article-content iframe {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 100%;
+
+    border: 0;
+}
+
+
+.article-content table {
+
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    table-layout: fixed;
+
+    border-collapse: collapse;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+.article-content td,
+.article-content th {
+
+    max-width: 100%;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+.article-content pre {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    overflow-x: auto;
+
+    white-space: pre-wrap;
+
+    word-wrap: break-word;
+
+    overflow-wrap: anywhere;
+}
+
+
+.article-content a {
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+/* ==========================================
+   CONTENT TABLE
+========================================== */
+
+.content table {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    table-layout: fixed;
+
+    border-collapse: collapse;
+
+    border: 1px solid #dddddd;
+
+    background: #ffffff;
+
+    overflow: hidden;
+}
+
+
+.content table th {
+
+    height: 32px;
+
+    padding: 6px 8px;
+
+    background: #fafafa;
+
+    border-bottom: 1px solid #dddddd;
+
+    text-align: left;
+
+    color: #333333;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+.content table td {
+
+    height: 34px;
+
+    padding: 6px 8px;
+
+    border-bottom: 1px solid #eeeeee;
+
+    color: #555555;
+
+    font-size: 13px;
+
+    vertical-align: middle;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+.content table th:nth-child(1),
+.content table td:nth-child(1) {
+
+    width: 31%;
+}
+
+
+.content table th:nth-child(2),
+.content table td:nth-child(2) {
+
+    width: 29%;
+}
+
+
+.content table th:nth-child(3),
+.content table td:nth-child(3) {
+
+    width: 20%;
+}
+
+
+.content table th:nth-child(4),
+.content table td:nth-child(4) {
+
+    width: 20%;
+}
+
+
+/* ==========================================
+   READ MORE BUTTON
+========================================== */
+
+.readbtn {
+
+    display: inline-block;
+
+    padding: 8px 15px;
+
+    border: none;
+
+    border-radius: 3px;
+
+    background: #2d2d2d;
+
+    color: #ffffff;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    transition: background 0.2s ease;
+}
+
+
+.readbtn:hover {
+
+    background: #444444;
+
+    color: #ffffff;
+
+    text-decoration: none;
+}
+
+
+/* ==========================================
+   RIGHT SIDEBAR
+========================================== */
+
+.page-layout > .sidebar {
+
+    width: 100%;
+
+    min-width: 0;
+
+    max-width: 100%;
+
+    margin: 42px 0 0;
+
+    padding: 0;
+
+    background: #ffffff;
+
+    border: 1px solid #dddddd;
+
+    border-radius: 4px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+
+/* ==========================================
+   SIDEBAR SECTION
+========================================== */
+
+.sidebar-section {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    margin: 0;
+
+    padding: 0;
+
+    background: #ffffff;
+
+    overflow: hidden;
+}
+
+
+.sidebar-section + .sidebar-section {
+
+    border-top: 1px solid #dddddd;
+}
+
+
+/* ==========================================
+   SIDEBAR TITLE
+========================================== */
+
+.sidebar-title {
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 13px 16px;
+
+    background: #2d2d2d;
+
+    color: #ffffff;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    text-transform: none;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+/* ==========================================
+   SIDEBAR LINKS
+========================================== */
+
+.sidebar-links {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+
+.sidebar-links a {
+
+    width: 100%;
+
+    min-height: 40px;
+
+    max-width: 100%;
+
+    padding: 10px 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    background: #ffffff;
+
+    color: #555555;
+
+    border-bottom: 1px solid #eeeeee;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        padding-left 0.2s ease;
+}
+
+
+.sidebar-links a:last-child {
+
+    border-bottom: none;
+}
+
+
+.sidebar-links a:hover {
+
+    padding-left: 20px;
+
+    background: #f6f6f6;
+
+    color: #222222;
+
+    text-decoration: none;
+}
+
+
+/* ==========================================
+   SIDEBAR LINK ICON
+========================================== */
+
+.sidebar-link-icon {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 15px;
+
+    min-width: 15px;
+
+    height: 15px;
+
+    color: #888888;
+
+    font-size: 18px;
+
+    line-height: 15px;
+
+    transition: transform 0.2s ease;
+}
+
+
+.sidebar-links a:hover .sidebar-link-icon {
+
+    transform: translateX(3px);
+
+    color: #333333;
+}
+
+
+/* ==========================================
+   SIDEBAR TAGS
+========================================== */
+
+.sidebar-tags {
+
+    width: 100%;
+
+    padding: 14px;
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    background: #ffffff;
+}
+
+
+.sidebar-tags a {
+
+    display: inline-block;
+
+    max-width: 100%;
+
+    padding: 5px 9px;
+
+    border: 1px solid #dddddd;
+
+    border-radius: 3px;
+
+    background: #fafafa;
+
+    color: #555555;
+
+    font-size: 11px;
+
+    line-height: 1.3;
+
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+.sidebar-tags a:hover {
+
+    background: #2d2d2d;
+
+    border-color: #2d2d2d;
+
+    color: #ffffff;
+}
+
+
+/* ==========================================
+   SIDEBAR ABOUT
+========================================== */
+
+.sidebar-about {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    overflow: hidden;
+}
+
+
+.sidebar-about p {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    margin: 0;
+
+    padding: 14px 16px;
+
+    color: #666666;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    background: #ffffff;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+/* ==========================================
+   RECENT ARTICLES
+========================================== */
+
+.recent-article {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 100%;
+
+    margin-bottom: 12px;
+
+    line-height: 1.5;
+
+    color: #555555;
+
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+.recent-article:hover {
+
+    color: #222222;
+}
+
+
+/* ==========================================
+   SEARCH BAR
+========================================== */
+
+.blog-search-wrapper {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    min-width: 0;
+
+    margin: 0 0 25px;
+
+    padding: 0;
+}
+
+
+.blog-search-form {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    min-width: 0;
+
+    margin: 0;
+
+    padding: 0;
+
+    display: flex;
+
+    align-items: stretch;
+
+    gap: 8px;
+}
+
+
+/* ==========================================
+   SEARCH INPUT
+========================================== */
+
+.blog-search-input {
+
+    display: block;
+
+    width: 40%;
+
+    min-width: 0;
+
+    flex: 1 1 auto;
+
+    height: 42px;
+
+    margin: 0;
+
+    padding: 0 14px;
+
+    border: 1px solid #cccccc;
+
+    border-radius: 3px;
+
+    background: #ffffff;
+
+    color: #333333;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 14px;
+
+    line-height: 42px;
+
+    outline: none;
+
+    box-shadow: none;
+}
+
+
+.blog-search-input:focus {
+
+    border-color: #777777;
+
+    outline: none;
+
+    box-shadow:
+        0 0 0 2px rgba(0, 0, 0, 0.05);
+}
+
+
+.blog-search-input::placeholder {
+
+    color: #999999;
+}
+
+
+/* ==========================================
+   SEARCH BUTTON
+========================================== */
+
+.blog-search-button {
+
+    display: block;
+
+    flex: 0 0 100px;
+
+    width: 100px;
+
+    height: 42px;
+
+    margin: 0;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 3px;
+
+    background: #2d2d2d;
+
+    color: #ffffff;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 14px;
+
+    font-weight: normal;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    transition: background 0.2s ease;
+}
+
+
+.blog-search-button:hover {
+
+    background: #444444;
+}
+
+
+/* ==========================================
+   SEARCH RESULTS
+========================================== */
+
+.search-results {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    min-width: 0;
+
+    margin: 0;
+
+    padding: 0;
+
+    overflow: hidden;
+
+    overflow-wrap: anywhere;
+}
+
+
+.search-heading {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    margin: 0 0 20px;
+
+    font-size: 24px;
+
+    line-height: 1.4;
+
+    color: #333333;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+.search-heading span {
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+/* ==========================================
+   SEARCH RESULT
+========================================== */
+
+.search-result {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    min-width: 0;
+
+    margin: 0 0 25px;
+
+    padding: 0 0 20px;
+
+    border-bottom: 1px solid #e5e5e5;
+
+    overflow: hidden;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+.search-result-title {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    margin: 0 0 8px;
+
+    font-size: 21px;
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+.search-result-title a {
+
+    color: #333333;
+
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+.search-result-title a:hover {
+
+    color: #666666;
+}
+
+
+.search-result .post-date {
+
+    margin: 0 0 8px;
+
+    color: #888888;
+
+    font-size: 13px;
+}
+
+
+.search-result .description {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    margin: 0 0 12px;
+
+    color: #555555;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+.search-read-more {
+
+    margin: 0;
+}
+
+
+/* ==========================================
+   NO RESULTS
+========================================== */
+
+.no-results {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    padding: 20px;
+
+    background: #f7f7f7;
+
+    border: 1px solid #dddddd;
+
+    color: #555555;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+.no-results h1 {
+
+    margin: 0 0 10px;
+
+    font-size: 22px;
+}
+
+
+.no-results p {
+
+    margin: 0;
+}
+
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.editbtn,
+.delbtn {
+
+    border: none;
+
+    padding: 6px 10px;
+
+    border-radius: 2px;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+
+.editbtn {
+
+    background: #5ca83e;
+
+    color: #ffffff;
+}
+
+
+.editbtn:hover {
+
+    background: #4d9133;
+}
+
+
+.delbtn {
+
+    background: #d9534f;
+
+    color: #ffffff;
+}
+
+
+.delbtn:hover {
+
+    background: #c9433f;
+}
+
+
+.editbtn a,
+.delbtn a {
+
+    color: #ffffff;
+
+    text-decoration: none;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+
+    width: calc(100% - 16px);
+
+    min-height: 27px;
+
+    margin: 20px 8px 0;
+
+    padding: 6px 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #555555;
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    text-align: center;
+}
+
+
+footer a {
+
+    color: #e56bdc;
+
+    text-decoration: none;
+}
+
+
+footer p {
+
+    margin: 0;
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 900px) {
+
+    .page-layout {
+
+        width: calc(100% - 24px);
+
+        grid-template-columns:
+            minmax(0, 7fr)
+            minmax(0, 3fr);
+
+        gap: 18px;
+    }
+
+
+    .blog-search-button {
+
+        flex: 0 0 90px;
+
+        width: 90px;
+    }
+
+}
+
+
+/* ==========================================
+   SMALL TABLET
+========================================== */
+
+@media (max-width: 800px) {
+
+    .page-layout {
+
+        width: calc(100% - 20px);
+
+        margin: 15px auto;
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 25px;
+    }
+
+
+    .page-layout > .content {
+
+        width: 100%;
+
+        max-width: 100%;
+
+        min-width: 0;
+    }
+
+
+    .page-layout > .sidebar {
+
+        width: 100%;
+
+        max-width: 100%;
+
+        min-width: 0;
+
+        margin-top: 0;
+    }
+
+
+    .blog-search-form {
+
+        width: 100%;
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .blog-search-form {
+
+        flex-direction: column;
+
+        gap: 8px;
+    }
+
+
+    .blog-search-input {
+
+        width: 100%;
+
+        flex: none;
+    }
+
+
+    .blog-search-button {
+
+        width: 100%;
+
+        flex: none;
+    }
+
+
+    .search-heading {
+
+        font-size: 21px;
+    }
+
+
+    .search-result-title {
+
+        font-size: 19px;
+    }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+
+    .ulclass {
+
+        width: calc(100% - 16px);
+
+        height: auto;
+
+        min-height: 42px;
+
+        padding: 0;
+
+        flex-wrap: wrap;
+
+        overflow: visible;
+    }
+
+
+    .ulclass li {
+
+        height: 42px;
+    }
+
+
+    .ulclass li a {
+
+        padding: 0 9px;
+
+        font-size: 12px;
+    }
+
+
+    .blog-post h1 {
+
+        font-size: 21px;
+    }
+
+
+    .sidebar-title {
+
+        padding: 12px 14px;
+
+        font-size: 14px;
+    }
+
+
+    .sidebar-links a {
+
+        padding: 9px 14px;
+
+        font-size: 12px;
+    }
+
+
+    .sidebar-links a:hover {
+
+        padding-left: 18px;
+    }
+
+
+    footer {
+
+        font-size: 12px;
+    }
+
+}

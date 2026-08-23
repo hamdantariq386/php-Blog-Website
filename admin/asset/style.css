@@ -1,0 +1,2318 @@
+/* ==========================================
+   RESET
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #333;
+}
+
+
+/* ==========================================
+   LOGIN PAGE
+========================================== */
+
+.login-page {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px 20px;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(79, 70, 229, 0.12),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            rgba(14, 165, 233, 0.12),
+            transparent 35%
+        ),
+        #f4f7fb;
+}
+
+
+/* ==========================================
+   LOGIN CARD
+========================================== */
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+
+    padding: 42px;
+
+    background: #ffffff;
+
+    border: 1px solid rgba(0, 0, 0, 0.05);
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 20px 50px rgba(15, 23, 42, 0.10),
+        0 5px 15px rgba(15, 23, 42, 0.04);
+}
+
+
+/* ==========================================
+   LOGIN HEADER
+========================================== */
+
+.login-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.login-icon {
+    width: 60px;
+    height: 60px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 16px;
+
+    font-size: 26px;
+
+    background: linear-gradient(
+        135deg,
+        #4f46e5,
+        #6366f1
+    );
+
+    box-shadow:
+        0 10px 25px rgba(79, 70, 229, 0.25);
+}
+
+.login-header h1 {
+    margin-bottom: 8px;
+
+    font-size: 30px;
+    font-weight: 700;
+
+    color: #111827;
+}
+
+.login-header p {
+    color: #6b7280;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   LOGIN FORM
+========================================== */
+
+.login-form {
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #374151;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   INPUT
+========================================== */
+
+.input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.input-icon {
+    position: absolute;
+
+    left: 15px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    font-size: 16px;
+
+    pointer-events: none;
+}
+
+.input-wrapper input {
+    width: 100%;
+    height: 52px;
+
+    padding: 0 15px 0 45px;
+
+    border: 1px solid #d9dee8;
+    border-radius: 10px;
+
+    outline: none;
+
+    background: #fafbfc;
+
+    color: #111827;
+
+    font-size: 15px;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.input-wrapper input::placeholder {
+    color: #9ca3af;
+}
+
+.input-wrapper input:hover {
+    border-color: #b9c0cc;
+}
+
+.input-wrapper input:focus {
+    background: #ffffff;
+
+    border-color: #4f46e5;
+
+    box-shadow:
+        0 0 0 4px rgba(79, 70, 229, 0.10);
+}
+
+
+/* ==========================================
+   OPTIONS
+========================================== */
+
+.form-options {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    margin: 4px 0 24px;
+
+    font-size: 13px;
+}
+
+.remember-me {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #6b7280;
+
+    cursor: pointer;
+}
+
+.remember-me input {
+    width: 15px;
+    height: 15px;
+
+    accent-color: #4f46e5;
+
+    cursor: pointer;
+}
+
+.forgot-password {
+    color: #4f46e5;
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    transition: color 0.2s ease;
+}
+
+.forgot-password:hover {
+    color: #3730a3;
+}
+
+
+/* ==========================================
+   LOGIN BUTTON
+========================================== */
+
+.login-btn {
+    width: 100%;
+    height: 54px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #4f46e5,
+        #6366f1
+    );
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 20px rgba(79, 70, 229, 0.20);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 14px 25px rgba(79, 70, 229, 0.28);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+.login-btn .arrow {
+    font-size: 20px;
+
+    transition: transform 0.2s ease;
+}
+
+.login-btn:hover .arrow {
+    transform: translateX(4px);
+}
+
+
+/* ==========================================
+   ERROR MESSAGE
+========================================== */
+
+.invalid {
+    width: 100%;
+    max-width: 440px;
+
+    margin: 20px auto 0;
+
+    padding: 12px 15px;
+
+    text-align: center;
+
+    color: #b91c1c;
+
+    background: #fee2e2;
+
+    border: 1px solid #fecaca;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   LOGIN FOOTER
+========================================== */
+
+.login-footer {
+    margin-top: 28px;
+
+    padding-top: 22px;
+
+    text-align: center;
+
+    border-top: 1px solid #edf0f4;
+}
+
+.login-footer p {
+    color: #9ca3af;
+
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   ADMIN PAGE
+   NAVBAR
+   CONTENT 70%
+   SIDEBAR 30%
+========================================== */
+
+.admin-layout {
+    width: calc(100% - 30px);
+
+    max-width: 1200px;
+
+    margin: 20px auto;
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 7fr) minmax(260px, 3fr);
+
+    gap: 25px;
+
+    align-items: start;
+}
+
+
+/* ==========================================
+   ADMIN CONTENT
+========================================== */
+
+.admin-content {
+    min-width: 0;
+
+    width: 100%;
+
+    background: #ffffff;
+
+    padding: 20px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 8px;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+
+/* ==========================================
+   ADMIN MESSAGE
+========================================== */
+
+.admin-message {
+    margin-bottom: 18px;
+
+    padding: 12px 15px;
+
+    background: #ecfdf5;
+
+    border: 1px solid #a7f3d0;
+
+    border-radius: 6px;
+
+    color: #047857;
+
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   TABLE
+========================================== */
+
+.table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+.admin-content table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: #ffffff;
+}
+
+.admin-content table th {
+    padding: 12px 10px;
+
+    text-align: left;
+
+    background: #f8fafc;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    color: #374151;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+.admin-content table td {
+    padding: 12px 10px;
+
+    border-bottom: 1px solid #eeeeee;
+
+    color: #555555;
+
+    font-size: 13px;
+
+    vertical-align: middle;
+}
+
+.admin-content table tr:hover td {
+    background: #fafafa;
+}
+
+
+/* ==========================================
+   EDIT BUTTON
+========================================== */
+
+.editbtn {
+    display: inline-block;
+
+    padding: 7px 12px;
+
+    background: #5ca83e;
+
+    color: #ffffff !important;
+
+    border-radius: 4px;
+
+    text-decoration: none;
+
+    font-size: 12px;
+}
+
+.editbtn:hover {
+    background: #4d9133;
+}
+
+
+/* ==========================================
+   DELETE BUTTON
+========================================== */
+
+.delbtn {
+    display: inline-block;
+
+    padding: 7px 12px;
+
+    background: #d9534f;
+
+    color: #ffffff !important;
+
+    border-radius: 4px;
+
+    text-decoration: none;
+
+    font-size: 12px;
+}
+
+.delbtn:hover {
+    background: #c9433f;
+}
+
+
+/* ==========================================
+   ADD ARTICLE
+========================================== */
+
+.add-article {
+    margin-top: 18px;
+}
+
+.addbtn {
+    display: inline-block;
+
+    padding: 10px 15px;
+
+    background: #4f46e5;
+
+    color: #ffffff !important;
+
+    border-radius: 5px;
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.addbtn:hover {
+    background: #3730a3;
+}
+
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar {
+    width: 100%;
+
+    min-width: 0;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+
+    position: sticky;
+
+    top: 20px;
+
+    max-height: calc(100vh - 40px);
+
+    overflow-y: auto;
+}
+
+
+/* ==========================================
+   SIDEBAR TITLE
+========================================== */
+
+.sidebar h2 {
+    margin: 0;
+
+    padding: 16px 18px;
+
+    background: #2d2d2d;
+
+    color: #ffffff;
+
+    font-size: 16px;
+
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   SIDEBAR LINKS
+========================================== */
+
+.sidebar a {
+    display: block;
+
+    width: 100%;
+
+    padding: 13px 18px;
+
+    color: #444444;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #eeeeee;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        padding-left 0.2s ease;
+}
+
+.sidebar a:hover {
+    padding-left: 23px;
+
+    background: #f4f4f4;
+
+    color: #4f46e5;
+}
+
+.sidebar a.visit-blog {
+    color: #4f46e5;
+
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    width: calc(100% - 30px);
+
+    max-width: 1200px;
+
+    margin: 20px auto;
+
+    padding: 12px;
+
+    background: #555555;
+
+    color: #ffffff;
+
+    text-align: center;
+
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 900px) {
+
+    .admin-layout {
+        grid-template-columns: minmax(0, 65fr) minmax(220px, 35fr);
+
+        gap: 18px;
+    }
+
+    .admin-content {
+        padding: 15px;
+    }
+
+    .sidebar h2 {
+        font-size: 14px;
+    }
+
+    .sidebar a {
+        padding: 11px 14px;
+
+        font-size: 12px;
+    }
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+
+    .admin-layout {
+        width: calc(100% - 20px);
+
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+    .admin-content {
+        width: 100%;
+    }
+
+    .sidebar {
+        position: static;
+
+        width: 100%;
+
+        max-height: none;
+    }
+}
+
+
+/* ==========================================
+   LOGIN TABLET
+========================================== */
+
+@media (max-width: 600px) {
+
+    .login-page {
+        padding: 20px 15px;
+    }
+
+    .login-card {
+        padding: 32px 25px;
+
+        border-radius: 16px;
+    }
+
+    .login-header h1 {
+        font-size: 26px;
+    }
+}
+
+
+/* ==========================================
+   LOGIN MOBILE
+========================================== */
+
+@media (max-width: 400px) {
+
+    .login-card {
+        padding: 28px 20px;
+    }
+
+    .login-header {
+        margin-bottom: 25px;
+    }
+
+    .login-header h1 {
+        font-size: 24px;
+    }
+
+    .form-options {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 12px;
+    }
+}
+
+/* ==========================================
+   ADMIN LAYOUT
+   CONTENT LEFT + SIDEBAR RIGHT
+========================================== */
+
+.admin-layout {
+    width: calc(100% - 30px);
+    max-width: 1200px;
+
+    margin: 20px auto;
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) 300px;
+
+    gap: 25px;
+
+    align-items: start;
+}
+
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.admin-content {
+    width: 100%;
+    min-width: 0;
+
+    background: #ffffff;
+
+    padding: 25px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 8px;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar {
+    display: block;
+
+    width: 300px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+
+    position: sticky;
+
+    top: 20px;
+
+    align-self: start;
+}
+
+
+/* ==========================================
+   SIDEBAR HEADER
+========================================== */
+
+.sidebar-header {
+    width: 100%;
+
+    background: #2d2d2d;
+
+    padding: 17px 20px;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 17px;
+
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   SIDEBAR LINKS
+========================================== */
+
+.sidebar-links {
+    width: 100%;
+}
+
+.sidebar-links a {
+    display: block;
+
+    width: 100%;
+
+    padding: 14px 20px;
+
+    background: #ffffff;
+
+    color: #444444;
+
+    border-bottom: 1px solid #eeeeee;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        padding-left 0.2s ease;
+}
+
+.sidebar-links a:hover {
+    padding-left: 26px;
+
+    background: #f5f5f5;
+
+    color: #4f46e5;
+}
+
+
+/* ==========================================
+   VISIT BLOG
+========================================== */
+
+.sidebar-links a.visit-blog {
+    color: #4f46e5;
+
+    font-weight: 600;
+}
+
+.sidebar-links a.visit-blog:hover {
+    background: #eef2ff;
+
+    color: #3730a3;
+}
+
+
+/* ==========================================
+   ADD ARTICLE BUTTON
+========================================== */
+
+.add-article {
+    margin-top: 20px;
+
+    margin-bottom: 0;
+}
+
+.addbtn {
+    display: inline-block;
+
+    padding: 10px 16px;
+
+    background: #4f46e5;
+
+    color: #ffffff !important;
+
+    border-radius: 5px;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition: background 0.2s ease;
+}
+
+.addbtn:hover {
+    background: #3730a3;
+}
+
+
+/* ==========================================
+   TABLE
+========================================== */
+
+.table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+.admin-content table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: #ffffff;
+}
+
+.admin-content table th {
+    padding: 13px 10px;
+
+    text-align: left;
+
+    background: #f8fafc;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    color: #374151;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+.admin-content table td {
+    padding: 13px 10px;
+
+    border-bottom: 1px solid #eeeeee;
+
+    color: #555555;
+
+    font-size: 13px;
+
+    vertical-align: middle;
+}
+
+.admin-content table tr:hover td {
+    background: #fafafa;
+}
+
+
+/* ==========================================
+   EDIT BUTTON
+========================================== */
+
+.editbtn {
+    display: inline-block;
+
+    padding: 7px 12px;
+
+    background: #5ca83e;
+
+    color: #ffffff !important;
+
+    border-radius: 4px;
+
+    text-decoration: none;
+
+    font-size: 12px;
+}
+
+.editbtn:hover {
+    background: #4d9133;
+}
+
+
+/* ==========================================
+   DELETE BUTTON
+========================================== */
+
+.delbtn {
+    display: inline-block;
+
+    padding: 7px 12px;
+
+    background: #d9534f;
+
+    color: #ffffff !important;
+
+    border-radius: 4px;
+
+    text-decoration: none;
+
+    font-size: 12px;
+}
+
+.delbtn:hover {
+    background: #c9433f;
+}
+
+/* ==========================================
+   RESET
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #333333;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   LINKS
+========================================== */
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.ulclass {
+    width: calc(100% - 16px);
+    height: 42px;
+
+    margin: 6px 8px 0;
+    padding: 0 6px;
+
+    display: flex;
+    align-items: center;
+
+    list-style: none;
+
+    background: #2d2d2d;
+}
+
+
+/* Navbar items */
+
+.ulclass li {
+    height: 42px;
+
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+}
+
+
+/* Navbar links */
+
+.ulclass li a {
+    height: 42px;
+
+    padding: 0 14px;
+
+    display: flex;
+    align-items: center;
+
+    color: #eeeeee;
+    background: transparent;
+
+    text-decoration: none;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: normal;
+
+    transition: all 0.2s ease;
+}
+
+
+/* Navbar hover */
+
+.ulclass li a:hover {
+    color: #ffffff;
+    background: #414141;
+    text-decoration: none;
+}
+
+
+/* Logout */
+
+.ulclass li a.logout {
+    color: #e74c3c;
+}
+
+.ulclass li a.logout:hover {
+    color: #ff7064;
+    background: #414141;
+}
+
+
+/* ==========================================
+   DASHBOARD MAIN LAYOUT
+   CONTENT LEFT / SIDEBAR RIGHT
+========================================== */
+
+.admin-layout {
+
+    width: 1050px;
+    max-width: calc(100% - 30px);
+
+    margin: 18px auto;
+
+    padding: 0;
+
+    display: flex;
+
+    flex-direction: row;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 25px;
+}
+
+
+/* ==========================================
+   DASHBOARD CONTENT
+========================================== */
+
+.admin-content {
+
+    width: 725px;
+
+    flex: 0 0 725px;
+
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    background: #ffffff;
+}
+
+
+/* ==========================================
+   ADMIN MESSAGE
+========================================== */
+
+.admin-message {
+
+    margin: 0 0 18px;
+
+    padding: 10px 14px;
+
+    background: #f7f7f7;
+
+    border-left: 4px solid #5ca83e;
+
+    color: #555555;
+
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   TABLE WRAPPER
+========================================== */
+
+.table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+
+/* ==========================================
+   ARTICLE TABLE
+========================================== */
+
+.admin-content table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    border: 1px solid #dddddd;
+
+    background: #ffffff;
+}
+
+
+/* Table heading */
+
+.admin-content table th {
+
+    height: 32px;
+
+    padding: 6px 8px;
+
+    background: #fafafa;
+
+    border-bottom: 1px solid #dddddd;
+
+    text-align: left;
+
+    color: #333333;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+/* Table cells */
+
+.admin-content table td {
+
+    height: 34px;
+
+    padding: 6px 8px;
+
+    border-bottom: 1px solid #eeeeee;
+
+    color: #555555;
+
+    font-size: 13px;
+
+    vertical-align: middle;
+}
+
+
+/* Table hover */
+
+.admin-content table tr:hover td {
+
+    background: #fafafa;
+}
+
+
+/* ==========================================
+   TABLE COLUMN WIDTHS
+========================================== */
+
+.admin-content table th:nth-child(1),
+.admin-content table td:nth-child(1) {
+
+    width: 40%;
+}
+
+
+.admin-content table th:nth-child(2),
+.admin-content table td:nth-child(2) {
+
+    width: 25%;
+}
+
+
+.admin-content table th:nth-child(3),
+.admin-content table td:nth-child(3) {
+
+    width: 17.5%;
+}
+
+
+.admin-content table th:nth-child(4),
+.admin-content table td:nth-child(4) {
+
+    width: 17.5%;
+}
+
+
+/* ==========================================
+   EDIT BUTTON
+========================================== */
+
+.editbtn {
+
+    display: inline-block;
+
+    padding: 6px 10px;
+
+    border: none;
+    border-radius: 2px;
+
+    background: #5ca83e;
+
+    color: #ffffff !important;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    transition: background 0.2s ease;
+}
+
+
+.editbtn:hover {
+
+    background: #4d9133;
+
+    color: #ffffff !important;
+}
+
+
+/* ==========================================
+   DELETE BUTTON
+========================================== */
+
+.delbtn {
+
+    display: inline-block;
+
+    padding: 6px 10px;
+
+    border: none;
+    border-radius: 2px;
+
+    background: #d9534f;
+
+    color: #ffffff !important;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    transition: background 0.2s ease;
+}
+
+
+.delbtn:hover {
+
+    background: #c9433f;
+
+    color: #ffffff !important;
+}
+
+
+/* ==========================================
+   ADD NEW ARTICLE
+========================================== */
+
+.add-article {
+
+    margin: 13px 0 0;
+
+    padding: 0;
+}
+
+
+.addbtn {
+
+    display: inline-block;
+
+    padding: 8px 12px;
+
+    border: none;
+    border-radius: 2px;
+
+    background: #2d2d2d;
+
+    color: #ffffff !important;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    transition: background 0.2s ease;
+}
+
+
+.addbtn:hover {
+
+    background: #444444;
+
+    color: #ffffff !important;
+}
+
+
+/* ==========================================
+   RIGHT SIDEBAR
+========================================== */
+
+.admin-layout .sidebar {
+
+    width: 300px;
+
+    min-width: 300px;
+
+    flex: 0 0 300px;
+
+    margin: 0;
+
+    padding: 0;
+
+    background: #ffffff;
+
+    border: 1px solid #dddddd;
+
+    border-radius: 4px;
+
+    overflow: hidden;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+
+/* ==========================================
+   SIDEBAR TITLE
+========================================== */
+
+.admin-layout .sidebar h2 {
+
+    margin: 0;
+
+    padding: 13px 16px;
+
+    background: #2d2d2d;
+
+    color: #ffffff;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+
+/* ==========================================
+   SIDEBAR LINKS
+========================================== */
+
+.admin-layout .sidebar a {
+
+    width: 100%;
+
+    min-height: 40px;
+
+    padding: 10px 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    background: #ffffff;
+
+    color: #555555;
+
+    border-bottom: 1px solid #eeeeee;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    text-decoration: none;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        padding-left 0.2s ease;
+}
+
+
+/* Last sidebar link */
+
+.admin-layout .sidebar a:last-child {
+
+    border-bottom: none;
+}
+
+
+/* Sidebar hover */
+
+.admin-layout .sidebar a:hover {
+
+    padding-left: 20px;
+
+    background: #f6f6f6;
+
+    color: #222222;
+
+    text-decoration: none;
+}
+
+
+/* ==========================================
+   SIDEBAR VISIT BLOG
+========================================== */
+
+.admin-layout .sidebar a[href="../"] {
+
+    color: #4f46e5;
+
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+
+    width: calc(100% - 16px);
+
+    min-height: 27px;
+
+    margin: 20px 8px 0;
+
+    padding: 6px 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #555555;
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    text-align: center;
+}
+
+
+footer p {
+
+    margin: 0;
+}
+
+
+footer a {
+
+    color: #e56bdc;
+
+    text-decoration: none;
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1080px) {
+
+    .admin-layout {
+
+        width: calc(100% - 30px);
+
+        max-width: none;
+
+        gap: 20px;
+    }
+
+
+    .admin-content {
+
+        width: auto;
+
+        flex: 1 1 auto;
+
+        min-width: 0;
+    }
+
+
+    .admin-layout .sidebar {
+
+        width: 280px;
+
+        min-width: 280px;
+
+        flex: 0 0 280px;
+    }
+}
+
+
+/* ==========================================
+   SMALL TABLET
+========================================== */
+
+@media (max-width: 800px) {
+
+    .admin-layout {
+
+        width: calc(100% - 20px);
+
+        margin: 15px auto;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 20px;
+    }
+
+
+    .admin-content {
+
+        width: 100%;
+
+        flex: none;
+    }
+
+
+    .admin-layout .sidebar {
+
+        width: 100%;
+
+        min-width: 0;
+
+        flex: none;
+    }
+}
+
+
+/* ==========================================
+   NAVBAR RESPONSIVE
+========================================== */
+
+@media (max-width: 760px) {
+
+    .ulclass {
+
+        width: calc(100% - 16px);
+
+        height: auto;
+
+        min-height: 42px;
+
+        flex-wrap: wrap;
+    }
+
+
+    .ulclass li {
+
+        height: 42px;
+    }
+
+
+    .table-wrapper {
+
+        overflow-x: auto;
+    }
+
+
+    .admin-content table {
+
+        min-width: 650px;
+    }
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+
+    .ulclass {
+
+        padding: 0;
+    }
+
+
+    .ulclass li a {
+
+        padding: 0 9px;
+
+        font-size: 12px;
+    }
+
+
+    .admin-layout {
+
+        width: calc(100% - 16px);
+
+        margin: 12px auto;
+    }
+
+
+    .admin-layout .sidebar h2 {
+
+        padding: 12px 14px;
+
+        font-size: 14px;
+    }
+
+
+    .admin-layout .sidebar a {
+
+        padding: 9px 14px;
+
+        font-size: 12px;
+    }
+
+
+    .admin-layout .sidebar a:hover {
+
+        padding-left: 18px;
+    }
+
+
+    .addbtn {
+
+        padding: 8px 11px;
+
+        font-size: 12px;
+    }
+
+
+    footer {
+
+        font-size: 12px;
+    }
+}
+
+/* =========================================================
+   ADMIN DASHBOARD
+   ========================================================= */
+
+
+/* =========================================================
+   RESET DASHBOARD
+   ========================================================= */
+
+.dashboard-layout,
+.dashboard-layout *,
+.dashboard-sidebar,
+.dashboard-sidebar *,
+.dashboard-content,
+.dashboard-content * {
+    box-sizing: border-box;
+}
+
+
+/* ==========================================
+   DASHBOARD LAYOUT
+========================================== */
+
+.dashboard-layout {
+
+    width: 1050px;
+
+    max-width: calc(100% - 30px);
+
+    margin: 18px auto;
+
+    padding: 0;
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) 300px;
+
+    column-gap: 25px;
+
+    align-items: start;
+
+}
+
+
+/* ==========================================
+   LEFT CONTENT
+========================================== */
+
+.dashboard-content {
+
+    width: 100%;
+
+    min-width: 0;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+
+/* ==========================================
+   TABLE WRAPPER
+========================================== */
+
+.dashboard-table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+
+/* ==========================================
+   TABLE
+========================================== */
+
+.dashboard-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: #ffffff;
+
+    border: 1px solid #dddddd;
+
+}
+
+
+.dashboard-table th {
+
+    padding: 7px 8px;
+
+    background: #fafafa;
+
+    border-bottom: 1px solid #dddddd;
+
+    color: #333333;
+
+    text-align: left;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+
+.dashboard-table td {
+
+    padding: 7px 8px;
+
+    border-bottom: 1px solid #eeeeee;
+
+    color: #333333;
+
+    font-size: 13px;
+
+    vertical-align: middle;
+
+}
+
+
+.dashboard-table tbody tr:hover {
+
+    background: #fafafa;
+
+}
+
+
+/* ==========================================
+   COLUMN WIDTHS
+========================================== */
+
+.dashboard-table th:nth-child(1),
+.dashboard-table td:nth-child(1) {
+
+    width: 48%;
+
+}
+
+
+.dashboard-table th:nth-child(2),
+.dashboard-table td:nth-child(2) {
+
+    width: 22%;
+
+}
+
+
+.dashboard-table th:nth-child(3),
+.dashboard-table td:nth-child(3) {
+
+    width: 15%;
+
+}
+
+
+.dashboard-table th:nth-child(4),
+.dashboard-table td:nth-child(4) {
+
+    width: 15%;
+
+}
+
+
+/* ==========================================
+   EDIT BUTTON
+========================================== */
+
+.editbtn {
+
+    display: inline-block;
+
+    padding: 6px 10px;
+
+    background: #5ca83e;
+
+    color: #ffffff !important;
+
+    border-radius: 2px;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+}
+
+
+.editbtn:hover {
+
+    background: #4d9133;
+
+}
+
+
+/* ==========================================
+   DELETE BUTTON
+========================================== */
+
+.delbtn {
+
+    display: inline-block;
+
+    padding: 6px 10px;
+
+    background: #d9534f;
+
+    color: #ffffff !important;
+
+    border-radius: 2px;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+}
+
+
+.delbtn:hover {
+
+    background: #c9433f;
+
+}
+
+
+/* ==========================================
+   ADD ARTICLE
+========================================== */
+
+.add-article {
+
+    display: block;
+
+    width: 100%;
+
+    margin-top: 14px;
+
+}
+
+
+.addbtn {
+
+    display: inline-block;
+
+    padding: 8px 12px;
+
+    background: #5ca83e;
+
+    color: #ffffff !important;
+
+    border-radius: 2px;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+}
+
+
+.addbtn:hover {
+
+    background: #4d9133;
+
+}
+
+
+/* ==========================================
+   SUCCESS MESSAGE
+========================================== */
+
+.admin-message {
+
+    margin-bottom: 15px;
+
+    padding: 10px 12px;
+
+    background: #eaf7e4;
+
+    border: 1px solid #c8e6bd;
+
+    color: #3d7c2d;
+
+    font-size: 13px;
+
+}
+
+
+/* ==========================================
+   RIGHT SIDEBAR
+========================================== */
+
+.dashboard-sidebar {
+
+    width: 300px;
+
+    min-width: 300px;
+
+    max-width: 300px;
+
+    margin: 0;
+
+    padding: 0;
+
+    display: block;
+
+    background: #ffffff;
+
+    border: 1px solid #dddddd;
+
+    border-radius: 4px;
+
+    overflow: hidden;
+
+}
+
+
+/* ==========================================
+   SIDEBAR TITLE
+========================================== */
+
+.dashboard-sidebar .sidebar-title {
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 13px 16px;
+
+    background: #2d2d2d;
+
+    color: #ffffff;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+
+}
+
+
+/* ==========================================
+   SIDEBAR LINKS
+========================================== */
+
+.dashboard-sidebar .sidebar-links {
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 0;
+
+    display: block;
+
+}
+
+
+.dashboard-sidebar .sidebar-links a {
+
+    width: 100%;
+
+    min-height: 40px;
+
+    padding: 10px 15px;
+
+    display: block;
+
+    background: #ffffff;
+
+    color: #555555;
+
+    border-bottom: 1px solid #eeeeee;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    text-decoration: none;
+
+}
+
+
+.dashboard-sidebar .sidebar-links a:hover {
+
+    padding-left: 20px;
+
+    background: #f6f6f6;
+
+    color: #222222;
+
+}
+
+
+/* ==========================================
+   TOTAL POSTED
+========================================== */
+
+.total-posted {
+
+    padding: 12px 15px;
+
+    background: #fafafa;
+
+    border-top: 1px solid #dddddd;
+
+    color: #555555;
+
+    font-size: 13px;
+
+}
+
+
+.total-posted strong {
+
+    color: #d9534f;
+
+    font-weight: 600;
+
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1080px) {
+
+    .dashboard-layout {
+
+        width: calc(100% - 30px);
+
+        max-width: none;
+
+        grid-template-columns: minmax(0, 1fr) 280px;
+
+        column-gap: 20px;
+
+    }
+
+
+    .dashboard-sidebar {
+
+        width: 280px;
+
+        min-width: 280px;
+
+        max-width: 280px;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 800px) {
+
+    .dashboard-layout {
+
+        width: calc(100% - 20px);
+
+        margin: 15px auto;
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 20px;
+
+    }
+
+
+    .dashboard-content {
+
+        width: 100%;
+
+    }
+
+
+    .dashboard-sidebar {
+
+        width: 100%;
+
+        min-width: 0;
+
+        max-width: none;
+
+    }
+
+}
+
