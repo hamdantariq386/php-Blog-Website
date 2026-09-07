@@ -102,36 +102,78 @@ function delpost(id, title)
         // SUCCESS MESSAGE
         // ======================================
 
-        if (isset($_GET['action'])) {
+        
 
-            $action = htmlspecialchars(
-                $_GET['action'],
-                ENT_QUOTES,
-                'UTF-8'
-            );
+if (isset($_GET['action'])) {
 
-            if ($action == 'deleted') {
+    $action = htmlspecialchars(
+        $_GET['action'],
+        ENT_QUOTES,
+        'UTF-8'
+    );
 
-                echo '<p class="admin-success">
-                        Article deleted successfully.
-                      </p>';
 
-            } elseif ($action == 'added') {
+    if ($action == 'deleted') {
 
-                echo '<p class="admin-success">
-                        Article added successfully.
-                      </p>';
+        echo '<p class="admin-success">
+                Article deleted successfully.
+              </p>';
 
-            } elseif ($action == 'updated') {
 
-                echo '<p class="admin-success">
-                        Article updated successfully.
-                      </p>';
-            }
+    } elseif ($action == 'added') {
+
+        $sent = isset($_GET['sent'])
+            ? (int) $_GET['sent']
+            : 0;
+
+        $failed = isset($_GET['failed'])
+            ? (int) $_GET['failed']
+            : 0;
+
+
+        echo '<p class="admin-success">
+                Article added successfully.
+              </p>';
+
+
+        if ($sent > 0) {
+
+            echo '<p class="admin-success">
+                    Email notifications sent successfully to '
+                    . $sent .
+                    ' user(s).
+                  </p>';
         }
 
-        ?>
 
+        if ($failed > 0) {
+
+            echo '<p class="admin-error">
+                    Failed to send email notifications to '
+                    . $failed .
+                    ' user(s).
+                  </p>';
+        }
+
+
+        if ($sent == 0 && $failed == 0) {
+
+            echo '<p class="admin-error">
+                    No email notifications were sent.
+                    Please check that registered users have valid email addresses.
+                  </p>';
+        }
+
+
+    } elseif ($action == 'updated') {
+
+        echo '<p class="admin-success">
+                Article updated successfully.
+              </p>';
+    }
+}
+
+?>
 
         <!-- ==================================
              ARTICLES TABLE

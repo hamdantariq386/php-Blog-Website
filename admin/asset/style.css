@@ -2314,5 +2314,1540 @@ footer a {
 
     }
 
+}/* ==========================================
+   LOGIN MESSAGE
+========================================== */
+
+.invalid {
+
+    width: 100%;
+
+    margin: 15px auto;
+
+    padding: 12px 15px;
+
+    background: #fff1f1;
+
+    border: 1px solid #e5b5b5;
+
+    color: #b52b2b;
+
+    text-align: center;
+
+    font-size: 14px;
+
 }
 
+
+.success {
+
+    width: 100%;
+
+    margin: 15px auto;
+
+    padding: 12px 15px;
+
+    background: #effbef;
+
+    border: 1px solid #b9dcb9;
+
+    color: #367a36;
+
+    text-align: center;
+
+    font-size: 14px;
+
+}
+
+
+/* ==========================================
+   SIGNUP
+========================================== */
+
+.signup-card {
+
+    max-width: 460px;
+
+}
+
+
+.signup-error {
+
+    width: 100%;
+
+    margin-bottom: 12px;
+
+    padding: 10px 12px;
+
+    background: #fff1f1;
+
+    border: 1px solid #e5b5b5;
+
+    border-radius: 4px;
+
+    color: #b52b2b;
+
+    font-size: 13px;
+
+}
+
+
+.login-footer a {
+
+    color: #333333;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+
+.login-footer a:hover {
+
+    text-decoration: underline;
+}
+
+/* ==========================================
+   SECURITY PAGE
+========================================== */
+
+.security-page {
+    padding: 40px;
+}
+
+.security-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.security-header {
+    margin-bottom: 30px;
+}
+
+.security-header h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+}
+
+.security-header p {
+    margin: 0;
+    color: #777;
+}
+
+.security-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    padding: 30px;
+
+    background: #fff;
+
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.security-card-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f5f5f5;
+
+    border-radius: 12px;
+
+    font-size: 28px;
+}
+
+.security-card-content {
+    flex: 1;
+}
+
+.security-card-content h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+}
+
+.security-card-content p {
+    margin: 0 0 18px;
+    color: #777;
+}
+
+.security-btn {
+    display: inline-block;
+
+    padding: 11px 20px;
+
+    background: #111;
+    color: #fff;
+
+    text-decoration: none;
+
+    border-radius: 7px;
+
+    transition: 0.2s ease;
+}
+
+.security-btn:hover {
+    opacity: 0.85;
+}
+
+
+/* ==========================================
+   ADMIN NAVBAR
+========================================== */
+
+.admin-navbar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+
+/* ==========================================
+   PROFILE
+========================================== */
+
+.admin-profile {
+    position: relative;
+    margin-left: auto;
+    z-index: 9999;
+}
+
+
+/* Profile button */
+
+.profile-button {
+    border: 0;
+    background: transparent;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 5px 8px;
+
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   PROFILE IMAGE
+========================================== */
+
+.profile-avatar {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+
+/* Fallback initial */
+
+.profile-fallback {
+    background: #333;
+    color: #fff;
+
+    font-size: 17px;
+    font-weight: 600;
+}
+
+
+/* Username */
+
+.profile-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* Arrow */
+
+.profile-arrow {
+    font-size: 18px;
+
+    transition: transform .2s ease;
+}
+
+
+/* ==========================================
+   DROPDOWN
+========================================== */
+
+.profile-dropdown {
+    position: absolute;
+
+    top: calc(100% + 10px);
+    right: 0;
+
+    width: 300px;
+
+    background: #fff;
+    color: #222;
+
+    border-radius: 12px;
+
+    padding: 12px;
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, .15);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(-8px);
+
+    transition:
+        opacity .2s ease,
+        visibility .2s ease,
+        transform .2s ease;
+}
+
+
+/* Show dropdown */
+
+.admin-profile:hover .profile-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+/* Rotate arrow */
+
+.admin-profile:hover .profile-arrow {
+    transform: rotate(180deg);
+}
+
+
+/* ==========================================
+   PROFILE HEADER
+========================================== */
+
+.profile-header {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 8px;
+}
+
+
+/* Large profile image */
+
+.profile-avatar.large {
+    width: 55px;
+    height: 55px;
+
+    flex-shrink: 0;
+}
+
+
+/* User information */
+
+.profile-user-info {
+    min-width: 0;
+}
+
+.profile-user-info strong {
+    display: block;
+
+    font-size: 16px;
+
+    margin-bottom: 3px;
+}
+
+.profile-user-info span {
+    display: block;
+
+    max-width: 190px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    font-size: 12px;
+
+    color: #777;
+}
+
+.profile-user-info small {
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 11px;
+
+    color: #999;
+}
+
+
+/* ==========================================
+   DIVIDER
+========================================== */
+
+.profile-divider {
+    height: 1px;
+
+    background: #e8e8e8;
+
+    margin: 9px 0;
+}
+
+
+/* ==========================================
+   DROPDOWN LINKS
+========================================== */
+
+.profile-dropdown a {
+    display: block;
+
+    padding: 11px 10px;
+
+    border-radius: 7px;
+
+    color: #333;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    transition: background .2s ease;
+}
+
+.profile-dropdown a:hover {
+    background: #f3f3f3;
+}
+
+
+/* Logout */
+
+.profile-dropdown .profile-logout {
+    color: #d33;
+}
+
+.profile-dropdown .profile-logout:hover {
+    background: #fff0f0;
+}
+
+```css
+/* =========================================================
+   ADMIN NAVBAR
+========================================================= */
+
+.admin-navbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+
+/* =========================================================
+   PROFILE MENU
+========================================================= */
+
+.profile-menu {
+    position: relative;
+    margin-left: auto;
+    z-index: 9999;
+}
+
+
+/* =========================================================
+   PROFILE BUTTON
+========================================================= */
+
+.profile-button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    border: none;
+    background: transparent;
+
+    padding: 6px 10px;
+
+    cursor: pointer;
+
+    font-family: inherit;
+    color: inherit;
+
+    border-radius: 30px;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.profile-button:hover {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+
+/* =========================================================
+   PROFILE AVATAR
+========================================================= */
+
+.profile-avatar {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    display: block;
+
+    border: 2px solid #ffffff;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================================
+   PROFILE NAME
+========================================================= */
+
+.profile-name {
+    font-size: 14px;
+    font-weight: 600;
+
+    max-width: 130px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   ARROW
+========================================================= */
+
+.profile-arrow {
+    font-size: 14px;
+
+    transition:
+        transform 0.2s ease;
+}
+
+
+.profile-menu.active .profile-arrow {
+    transform: rotate(180deg);
+}
+
+
+/* =========================================================
+   DROPDOWN
+========================================================= */
+
+.profile-dropdown {
+    position: absolute;
+
+    top: calc(100% + 10px);
+    right: 0;
+
+    width: 290px;
+
+    background: #ffffff;
+
+    border-radius: 12px;
+
+    border: 1px solid #e5e7eb;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.15);
+
+    padding: 8px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform:
+        translateY(-8px)
+        scale(0.98);
+
+    transform-origin: top right;
+
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* =========================================================
+   SHOW DROPDOWN
+========================================================= */
+
+.profile-menu.active .profile-dropdown {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+        translateY(0)
+        scale(1);
+}
+
+
+/* =========================================================
+   USER INFORMATION
+========================================================= */
+
+.profile-dropdown-header {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px;
+}
+
+
+.profile-dropdown-photo {
+    width: 55px;
+    height: 55px;
+
+    min-width: 55px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 2px solid #e5e7eb;
+}
+
+
+.profile-dropdown-info {
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+
+.profile-dropdown-info strong {
+    font-size: 15px;
+
+    font-weight: 700;
+
+    color: #111827;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+
+.profile-dropdown-info span {
+    margin-top: 3px;
+
+    font-size: 12px;
+
+    color: #6b7280;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   DIVIDER
+========================================================= */
+
+.profile-divider {
+    height: 1px;
+
+    background: #e5e7eb;
+
+    margin: 5px 4px;
+}
+
+
+/* =========================================================
+   DROPDOWN LINKS
+========================================================= */
+
+.profile-dropdown-link {
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 11px 12px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    color: #374151;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+
+.profile-dropdown-link:hover {
+    background: #f3f4f6;
+
+    color: #111827;
+}
+
+
+.dropdown-icon {
+    width: 24px;
+
+    text-align: center;
+
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+.profile-dropdown-link.logout-link {
+    color: #dc2626;
+}
+
+
+.profile-dropdown-link.logout-link:hover {
+    background: #fef2f2;
+
+    color: #b91c1c;
+}
+
+
+/* =========================================================
+   HOVER SUPPORT
+========================================================= */
+
+/*
+ * Desktop users can also open the menu by hovering.
+ */
+
+@media (min-width: 769px) {
+
+    .profile-menu:hover .profile-dropdown {
+        opacity: 1;
+
+        visibility: visible;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .profile-name {
+        display: none;
+    }
+
+
+    .profile-button {
+        padding: 5px;
+    }
+
+
+    .profile-dropdown {
+        right: 0;
+
+        width: 280px;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .profile-dropdown {
+        position: fixed;
+
+        top: 70px;
+
+        right: 12px;
+
+        width: calc(100vw - 24px);
+
+        max-width: 320px;
+    }
+
+
+    .profile-dropdown-photo {
+        width: 50px;
+        height: 50px;
+
+        min-width: 50px;
+    }
+
+}
+
+/* ==========================================
+   PROFILE PAGE
+========================================== */
+
+.profile-page {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+
+.profile-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 35px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+
+.profile-card-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+
+.profile-card-header h1 {
+    margin: 0 0 8px;
+}
+
+
+.profile-card-header p {
+    margin: 0;
+    color: #777;
+}
+
+
+/* ==========================================
+   PROFILE PHOTO
+========================================== */
+
+.profile-photo-section {
+    flex-shrink: 0;
+}
+
+
+.profile-large-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #f1f1f1;
+}
+
+
+/* ==========================================
+   UPLOAD FORM
+========================================== */
+
+.profile-photo-form {
+    padding: 25px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 30px;
+}
+
+
+.profile-form-group {
+    margin-bottom: 20px;
+}
+
+
+.profile-form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+
+.profile-form-group input[type="file"] {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    background: #fafafa;
+}
+
+
+.profile-form-group small {
+    display: block;
+    margin-top: 8px;
+    color: #777;
+}
+
+
+.profile-upload-button {
+    border: 0;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   USER DETAILS
+========================================== */
+
+.profile-details {
+    display: grid;
+    gap: 18px;
+}
+
+
+.profile-field {
+    padding: 15px;
+    background: #f8f8f8;
+    border-radius: 8px;
+}
+
+
+.profile-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #777;
+    margin-bottom: 5px;
+}
+
+
+/* ==========================================
+   MESSAGES
+========================================== */
+
+.profile-success {
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: 7px;
+    background: #eaf8ee;
+    color: #237a3b;
+}
+
+
+.profile-error {
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: 7px;
+    background: #fdecec;
+    color: #b42318;
+}
+
+
+/* ==========================================
+   ACTIONS
+========================================== */
+
+.profile-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+
+.profile-action-button {
+    display: inline-block;
+    padding: 11px 18px;
+    text-decoration: none;
+    border-radius: 7px;
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .profile-page {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+
+    .profile-card {
+        padding: 22px;
+    }
+
+
+    .profile-card-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+
+    .profile-actions {
+        flex-direction: column;
+    }
+
+}
+
+/* ==========================================
+   TWO FACTOR AUTHENTICATION
+========================================== */
+
+.two-factor-page {
+    min-height: 100vh;
+    padding: 50px 20px;
+}
+
+
+.two-factor-container {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.two-factor-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+
+.two-factor-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+
+.two-factor-header h1 {
+    margin: 0 0 10px;
+}
+
+
+.two-factor-header p {
+    margin: 0;
+    color: #777;
+}
+
+
+/* ==========================================
+   CARD
+========================================== */
+
+.two-factor-card {
+    background: #fff;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+
+.two-factor-card h2 {
+    margin-top: 0;
+}
+
+
+.two-factor-description {
+    color: #666;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   STATUS
+========================================== */
+
+.two-factor-status {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+
+.two-factor-status.enabled {
+    background: #eaf8ee;
+}
+
+
+.status-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #2e8b57;
+    color: #fff;
+    font-weight: bold;
+}
+
+
+.two-factor-status p {
+    margin: 5px 0 0;
+    color: #555;
+}
+
+
+/* ==========================================
+   DIVIDER
+========================================== */
+
+.two-factor-divider {
+    height: 1px;
+    background: #eee;
+    margin: 30px 0;
+}
+
+
+/* ==========================================
+   STEPS
+========================================== */
+
+.two-factor-step {
+    display: flex;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+
+.step-number {
+    flex-shrink: 0;
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #f1f1f1;
+
+    font-weight: 700;
+}
+
+
+.two-factor-step h3 {
+    margin: 0 0 5px;
+}
+
+
+.two-factor-step p {
+    margin: 0;
+    color: #666;
+}
+
+
+/* ==========================================
+   QR CODE
+========================================== */
+
+.two-factor-qr {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+
+.two-factor-qr img {
+    width: 220px;
+    height: 220px;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+
+/* ==========================================
+   MANUAL SECRET
+========================================== */
+
+.two-factor-manual {
+    padding: 20px;
+    background: #f7f7f7;
+    border-radius: 10px;
+    text-align: center;
+}
+
+
+.two-factor-manual p {
+    margin: 8px 0;
+    color: #666;
+}
+
+
+.two-factor-manual code {
+    display: inline-block;
+    padding: 10px 15px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    word-break: break-all;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   FORM
+========================================== */
+
+.two-factor-form {
+    margin-top: 25px;
+}
+
+
+.two-factor-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+
+.two-factor-form input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 20px;
+    text-align: center;
+    letter-spacing: 6px;
+}
+
+
+.two-factor-button,
+.two-factor-danger-button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 13px 20px;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+
+.two-factor-danger-button {
+    background: #d93025;
+    color: #fff;
+}
+
+
+/* ==========================================
+   MESSAGES
+========================================== */
+
+.two-factor-success {
+    margin-bottom: 20px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    background: #eaf8ee;
+    color: #237a3b;
+}
+
+
+.two-factor-error {
+    margin-bottom: 20px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    background: #fdecec;
+    color: #b42318;
+}
+
+
+/* ==========================================
+   BACK
+========================================== */
+
+.two-factor-back {
+    text-align: center;
+    margin-top: 25px;
+}
+
+
+.two-factor-back a {
+    text-decoration: none;
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .two-factor-page {
+        padding: 25px 15px;
+    }
+
+    .two-factor-card {
+        padding: 22px;
+    }
+
+    .two-factor-qr img {
+        width: 190px;
+        height: 190px;
+    }
+
+}
+
+/* ==========================================
+   TWO FACTOR VERIFICATION PAGE
+========================================== */
+
+.two-factor-page {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    background: #f5f7fb;
+}
+
+
+.two-factor-container {
+    width: 100%;
+    max-width: 460px;
+
+    padding: 40px;
+
+    background: #ffffff;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.08);
+
+    text-align: center;
+}
+
+
+.two-factor-icon {
+    width: 70px;
+    height: 70px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #f0f4ff;
+
+    font-size: 32px;
+}
+
+
+.two-factor-header h1 {
+    margin: 0 0 12px;
+
+    font-size: 26px;
+
+    color: #222;
+}
+
+
+.two-factor-header p {
+    margin: 0 0 30px;
+
+    line-height: 1.6;
+
+    color: #666;
+
+    font-size: 15px;
+}
+
+
+.two-factor-error {
+    margin-bottom: 20px;
+
+    padding: 12px 15px;
+
+    border-radius: 8px;
+
+    background: #fff1f1;
+
+    color: #c62828;
+
+    font-size: 14px;
+}
+
+
+.two-factor-form {
+    text-align: left;
+}
+
+
+.two-factor-form .form-group {
+    margin-bottom: 20px;
+}
+
+
+.two-factor-form label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #333;
+}
+
+
+.two-factor-form input {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 15px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    font-size: 24px;
+
+    text-align: center;
+
+    letter-spacing: 8px;
+
+    transition: border-color 0.2s ease;
+}
+
+
+.two-factor-form input:focus {
+    border-color: #555;
+}
+
+
+.two-factor-btn {
+    width: 100%;
+
+    padding: 14px 20px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #222;
+
+    color: #fff;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+
+.two-factor-btn:hover {
+    opacity: 0.9;
+
+    transform: translateY(-1px);
+}
+
+
+.two-factor-footer {
+    margin-top: 25px;
+}
+
+
+.two-factor-footer a {
+    color: #555;
+
+    text-decoration: none;
+
+    font-size: 14px;
+}
+
+
+.two-factor-footer a:hover {
+    text-decoration: underline;
+}
+
+
+@media (max-width: 500px) {
+
+    .two-factor-page {
+        padding: 20px;
+    }
+
+
+    .two-factor-container {
+        padding: 30px 22px;
+    }
+
+
+    .two-factor-header h1 {
+        font-size: 23px;
+    }
+
+}

@@ -3,64 +3,108 @@
 require_once('../includes/config.php');
 
 
-// Check if user is logged in
+/* ==========================================
+   LOGIN CHECK
+   ========================================== */
+
 if (!$user->is_logged_in()) {
+
     header('Location: login.php');
+
     exit;
 }
 
 
-// Initialize error array
+/* ==========================================
+   ERROR ARRAY
+   ========================================== */
+
 $error = array();
 
 
-// Check if form was submitted
+/* ==========================================
+   FORM SUBMISSION
+   ========================================== */
+
 if (isset($_POST['submit'])) {
 
-    // Get form values
-    $articleTitle   = trim($_POST['articleTitle'] ?? '');
-    $articleDescrip = trim($_POST['articleDescrip'] ?? '');
-    $articleContent = trim($_POST['articleContent'] ?? '');
 
-    // Get selected categories
+    /* ==========================================
+       GET FORM DATA
+       ========================================== */
+
+    $articleTitle = trim(
+        $_POST['articleTitle'] ?? ''
+    );
+
+    $articleDescrip = trim(
+        $_POST['articleDescrip'] ?? ''
+    );
+
+    $articleContent = trim(
+        $_POST['articleContent'] ?? ''
+    );
+
+
+    /* ==========================================
+       GET CATEGORIES
+       ========================================== */
+
     $selectedCategories = array();
 
-    if (isset($_POST['categoryId']) && is_array($_POST['categoryId'])) {
+    if (
+        isset($_POST['categoryId']) &&
+        is_array($_POST['categoryId'])
+    ) {
+
         $selectedCategories = $_POST['categoryId'];
     }
 
 
-    // ==============================
-    // VALIDATION
-    // ==============================
+    /* ==========================================
+       VALIDATION
+       ========================================== */
 
     if ($articleTitle == '') {
+
         $error[] = 'Please enter the title.';
     }
 
+
     if ($articleDescrip == '') {
+
         $error[] = 'Please enter the description.';
     }
 
+
     if ($articleContent == '') {
+
         $error[] = 'Please enter the content.';
     }
 
 
-    // ==============================
-    // INSERT ARTICLE
-    // ==============================
+    /* ==========================================
+       SAVE ARTICLE
+       ========================================== */
 
     if (empty($error)) {
 
         try {
 
-            // Create article slug
+
+            /* ==========================================
+               CREATE SLUG
+               ========================================== */
+
             $articleSlug = slug($articleTitle);
 
 
-            // Insert article
+            /* ==========================================
+               INSERT ARTICLE
+               ========================================== */
+
             $stmt = $db->prepare(
+
                 'INSERT INTO blog
                 (
                     articleTitle,
@@ -77,35 +121,46 @@ if (isset($_POST['submit'])) {
                     :articleContent,
                     :articleDate
                 )'
+
             );
 
 
             $stmt->execute(array(
 
-                ':articleTitle'   => $articleTitle,
+                ':articleTitle' =>
+                    $articleTitle,
 
-                ':articleSlug'    => $articleSlug,
+                ':articleSlug' =>
+                    $articleSlug,
 
-                ':articleDescrip' => $articleDescrip,
+                ':articleDescrip' =>
+                    $articleDescrip,
 
-                ':articleContent' => $articleContent,
+                ':articleContent' =>
+                    $articleContent,
 
-                ':articleDate'    => date('Y-m-d H:i:s')
+                ':articleDate' =>
+                    date('Y-m-d H:i:s')
 
             ));
 
 
-            // Get newly created article ID
+            /* ==========================================
+               GET ARTICLE ID
+               ========================================== */
+
             $articleId = $db->lastInsertId();
 
 
-            // ==========================================
-            // INSERT SELECTED CATEGORIES INTO cat_links
-            // ==========================================
+            /* ==========================================
+               INSERT CATEGORIES
+               ========================================== */
 
             if (!empty($selectedCategories)) {
 
+
                 $stmtCategory = $db->prepare(
+
                     'INSERT INTO cat_links
                     (
                         articleId,
@@ -116,43 +171,76 @@ if (isset($_POST['submit'])) {
                         :articleId,
                         :categoryId
                     )'
+
                 );
 
 
-                foreach ($selectedCategories as $categoryId) {
+                foreach (
+                    $selectedCategories
+                    as $categoryId
+                ) {
 
-                    // Make sure category ID is an integer
+
                     $categoryId = (int) $categoryId;
 
 
-                    // Ignore invalid category IDs
                     if ($categoryId > 0) {
 
                         $stmtCategory->execute(array(
 
-                            ':articleId'  => $articleId,
+                            ':articleId' =>
+                                $articleId,
 
-                            ':categoryId' => $categoryId
+                            ':categoryId' =>
+                                $categoryId
 
                         ));
-
                     }
                 }
             }
 
 
-            // ==========================================
-            // REDIRECT AFTER SUCCESS
-            // ==========================================
+            /* ==========================================
+               SEND EMAIL NOTIFICATIONS
+               ========================================== */
 
-            header('Location: index.php?action=added');
+            $mailResult =
+                sendNewArticleNotifications(
+
+                    $db,
+
+                    $articleId,
+
+                    $articleTitle,
+
+                    $articleDescrip,
+
+                    $articleSlug
+                );
+
+
+            /* ==========================================
+               REDIRECT AFTER SUCCESS
+               ========================================== */
+
+            header(
+
+                'Location: index.php?action=added' .
+                '&sent=' .
+                (int) $mailResult['sent'] .
+                '&failed=' .
+                (int) $mailResult['failed']
+
+            );
+
             exit;
 
 
         } catch (PDOException $e) {
 
-            $error[] = 'Database error: ' . $e->getMessage();
-
+            $error[] =
+                'Database error: ' .
+                $e->getMessage();
         }
     }
 }
@@ -164,7 +252,10 @@ if (isset($_POST['submit'])) {
 <title>Add New Article - Smarter Blog</title>
 
 
-<!-- TinyMCE -->
+<!-- ==========================================
+     TINYMCE
+     ========================================== -->
+
 <script src="//tinymce.cachefly.net/4.0/tinymce.min.js"></script>
 
 <script type="text/javascript">
@@ -196,12 +287,20 @@ tinymce.init({
 
 <div class="content">
 
+
+    <!-- ==========================================
+         PAGE TITLE
+         ========================================== -->
+
     <h1>Add New Article</h1>
 
 
+    <!-- ==========================================
+         ERROR MESSAGES
+         ========================================== -->
+
     <?php
 
-    // Display errors
     if (!empty($error)) {
 
         foreach ($error as $errorMessage) {
@@ -213,26 +312,30 @@ tinymce.init({
                     'UTF-8'
                 )
                 . '</p>';
-
         }
-
     }
 
     ?>
 
 
     <!-- ==========================================
-         ADD ARTICLE FORM
-    =========================================== -->
+         ARTICLE FORM
+         ========================================== -->
 
     <form action="" method="post">
 
 
-        <!-- ARTICLE TITLE -->
+        <!-- ==========================================
+             ARTICLE TITLE
+             ========================================== -->
 
         <h2>
 
-            <label>Article Title</label><br>
+            <label>
+                Article Title
+            </label>
+
+            <br>
 
             <input
                 type="text"
@@ -241,11 +344,13 @@ tinymce.init({
                 value="<?php
 
                     echo isset($_POST['articleTitle'])
+
                         ? htmlspecialchars(
                             $_POST['articleTitle'],
                             ENT_QUOTES,
                             'UTF-8'
                         )
+
                         : '';
 
                 ?>"
@@ -254,11 +359,17 @@ tinymce.init({
         </h2>
 
 
-        <!-- SHORT DESCRIPTION -->
+        <!-- ==========================================
+             SHORT DESCRIPTION
+             ========================================== -->
 
         <h2>
 
-            <label>Short Description (Meta Description)</label><br>
+            <label>
+                Short Description (Meta Description)
+            </label>
+
+            <br>
 
             <textarea
                 name="articleDescrip"
@@ -267,11 +378,13 @@ tinymce.init({
             ><?php
 
                 echo isset($_POST['articleDescrip'])
+
                     ? htmlspecialchars(
                         $_POST['articleDescrip'],
                         ENT_QUOTES,
                         'UTF-8'
                     )
+
                     : '';
 
             ?></textarea>
@@ -279,11 +392,17 @@ tinymce.init({
         </h2>
 
 
-        <!-- LONG DESCRIPTION -->
+        <!-- ==========================================
+             ARTICLE CONTENT
+             ========================================== -->
 
         <h2>
 
-            <label>Long Description (Body Content)</label><br>
+            <label>
+                Long Description (Body Content)
+            </label>
+
+            <br>
 
             <textarea
                 name="articleContent"
@@ -294,11 +413,13 @@ tinymce.init({
             ><?php
 
                 echo isset($_POST['articleContent'])
+
                     ? htmlspecialchars(
                         $_POST['articleContent'],
                         ENT_QUOTES,
                         'UTF-8'
                     )
+
                     : '';
 
             ?></textarea>
@@ -308,7 +429,7 @@ tinymce.init({
 
         <!-- ==========================================
              CATEGORIES
-        =========================================== -->
+             ========================================== -->
 
         <fieldset>
 
@@ -319,36 +440,37 @@ tinymce.init({
 
             <?php
 
-            // Get all categories
             $stmt2 = $db->query(
+
                 'SELECT categoryId, categoryName
                  FROM category
                  ORDER BY categoryName'
+
             );
 
 
-            // Get categories selected before form submission
             $selectedCategories = array();
+
 
             if (
                 isset($_POST['categoryId']) &&
                 is_array($_POST['categoryId'])
             ) {
 
-                $selectedCategories = $_POST['categoryId'];
-
+                $selectedCategories =
+                    $_POST['categoryId'];
             }
 
 
-            // Display categories
             while (
-                $row2 = $stmt2->fetch(PDO::FETCH_ASSOC)
+                $row2 =
+                $stmt2->fetch(PDO::FETCH_ASSOC)
             ) {
+
 
                 $checked = '';
 
 
-                // Check whether category was selected
                 if (
                     in_array(
                         $row2['categoryId'],
@@ -356,10 +478,9 @@ tinymce.init({
                     )
                 ) {
 
-                    $checked = "checked='checked'";
-
+                    $checked =
+                        "checked='checked'";
                 }
-
 
                 ?>
 
@@ -369,9 +490,12 @@ tinymce.init({
                         type="checkbox"
                         name="categoryId[]"
                         value="<?php
-                            echo (int) $row2['categoryId'];
+                            echo (int)
+                                $row2['categoryId'];
                         ?>"
-                        <?php echo $checked; ?>
+                        <?php
+                            echo $checked;
+                        ?>
                     >
 
                     <?php
@@ -389,7 +513,6 @@ tinymce.init({
                 <br>
 
                 <?php
-
             }
 
             ?>
@@ -400,7 +523,9 @@ tinymce.init({
         <br>
 
 
-        <!-- SUBMIT BUTTON -->
+        <!-- ==========================================
+             SUBMIT
+             ========================================== -->
 
         <button
             type="submit"
